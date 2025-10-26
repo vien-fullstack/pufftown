@@ -1,0 +1,2079 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Puff Town — Find Your Perfect Flavor</title>
+
+  <!-- Google font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+    :root{
+      --bg:#0b0b0b;
+      --card:#111;
+      --muted:#9aa0a6;
+      --accent-start: rgba(255,159,28,0.12);
+      --accent-end: rgba(255,200,100,0.06);
+      --neon:#ff9f1c; /* warm gold/orange */
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+      --transition: 250ms cubic-bezier(.2,.9,.2,1);
+      --max-width: 1200px;
+      --shadow: 0 6px 24px rgba(0,0,0,0.6);
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      background: radial-gradient(1200px 400px at 10% 10%, rgba(255,159,28,0.06), transparent),
+                  radial-gradient(1000px 300px at 90% 90%, rgba(255,200,100,0.04), transparent),
+                  var(--bg);
+      color:#e6eef8;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.35;
+      padding-bottom:80px;
+    }
+
+    /* Container */
+    .container{
+      width:90%;
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+
+    /* NAVBAR */
+ /* Make navbar always visible and slightly transparent */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  background: rgba(20, 20, 20, 0.7);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+body {
+  padding-top: 80px; /* Prevent content from hiding behind navbar */
+}
+.navbar.scrolled {
+  background: rgba(20, 20, 20, 0.9);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+    .nav-inner{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 0;
+      height:64px;
+    }
+    .logo{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      font-weight:800;
+      letter-spacing: -0.02em;
+      font-size:1.05rem;
+    }
+    .logo .mark{
+      width:50px;
+      height:50px;
+      border-radius:999px;
+      overflow:hidden;
+      display:inline-grid;
+      place-items:center;
+      background:transparent;
+      box-shadow: 0 8px 26px rgba(255,159,28,0.08);
+      flex-shrink:0;
+    }
+    .logo img{ width:100%; height:100%; object-fit:cover; display:block }
+
+    /* NAV LINKS */
+    .nav-links{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .nav-links a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 12px;
+      border-radius:8px;
+      transition:all var(--transition);
+      font-size:0.95rem;
+    }
+    .nav-links a:hover, .nav-links a.active{
+      color:white;
+      box-shadow: 0 6px 20px rgba(255,159,28,0.06);
+      transform:translateY(-2px);
+      background: linear-gradient(90deg, rgba(255,159,28,0.06), rgba(255,200,100,0.03));
+    }
+
+    /* Cart badge */
+    .cart-btn{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:8px 12px;
+      border-radius:12px;
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.03);
+      cursor:pointer;
+      color:var(--muted);
+      transition:all var(--transition);
+    }
+    .cart-btn:hover{ color:white; transform:translateY(-2px); }
+    .cart-count{
+      background:linear-gradient(90deg,var(--neon),#ffd28a);
+      padding:2px 8px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:0.85rem;
+      color:white;
+      box-shadow: 0 6px 18px rgba(255,159,28,0.12);
+    }
+
+    /* HAMBURGER (mobile) */
+    .hamburger{
+      display:none;
+      width:42px;height:42px;
+      border-radius:10px;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* HERO */
+    .hero{
+      margin-top:18px;
+      border-radius:20px;
+      overflow:hidden;
+      position:relative;
+      min-height:420px;
+      display:flex;
+      align-items:center;
+      color:white;
+      box-shadow: 0 18px 50px rgba(2,2,7,0.6);
+        margin-bottom: 20px !important
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image: url('https://images.unsplash.com/photo-1551024739-8f23b1a5b4e2?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=ecb0c9b2d94fce7ab1f1cd7a0bfbf083');
+      background-size:cover;
+      background-position:center;
+      filter:grayscale(6%) contrast(85%) saturate(90%) brightness(62%);
+      transform:scale(1.02);
+        filter: grayscale(2%) contrast(95%) saturate(100%) brightness(90%) !important;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, rgba(12,10,15,0.18) 0%, rgba(9,8,12,0.72) 75%), rgba(5,5,8,0.2);
+      mix-blend-mode: multiply;
+        background: linear-gradient(180deg, rgba(12,10,15,0.08) 0%, rgba(9,8,12,0.4) 75%), rgba(5,5,8,0.1) !important;
+  mix-blend-mode: normal !important;
+    }
+    .hero-inner{
+      position:relative;
+      padding:48px;
+      display:flex;
+      gap:28px;
+      width:100%;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .hero-copy{
+      max-width:640px;
+    }
+    .eyebrow{
+      color:var(--neon);
+      font-weight:700;
+      font-size:0.85rem;
+      margin-bottom:14px;
+      letter-spacing:0.06em;
+      text-transform:uppercase;
+      text-shadow: 0 6px 20px rgba(255,159,28,0.08);
+    }
+    h1{
+      font-size:2.4rem;
+      margin:0 0 12px 0;
+      line-height:1.03;
+      text-shadow: 0 8px 40px rgba(0,0,0,0.6);
+    }
+    p.lead{
+      color: #d7dff4;
+      margin:0 0 22px 0;
+      font-size:1rem;
+      opacity:0.95;
+    }
+    .hero-cta{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      border:0;
+      cursor:pointer;
+      padding:12px 18px;
+      font-weight:700;
+      border-radius:12px;
+      transition:all var(--transition);
+      text-decoration:none;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--neon),#ffd28a);
+      color:black;
+      box-shadow: 0 12px 34px rgba(255,159,28,0.12);
+    }
+    .btn-secondary{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+    }
+    .btn-primary:hover{ transform:translateY(-4px) scale(1.01); }
+    .btn-secondary:hover{ color:white; transform:translateY(-2px); }
+
+    /* Product section */
+ section {
+  padding-top: 40px !important;
+  padding-bottom: 40px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+
+    }
+    .section-header{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:16px;
+    }
+    .section-header h2{ margin:0; font-size:1.35rem; }
+    .grid{
+      display:grid;
+      gap:18px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    /* Product card */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      border-radius:14px;
+      padding:12px;
+      border:1px solid rgba(255,255,255,0.03);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      overflow:hidden;
+    }
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow: 0 20px 40px rgba(8,8,12,0.6), 0 6px 26px rgba(255,159,28,0.08);
+    }
+    .thumb{
+      height:160px;
+      border-radius:10px;
+      overflow:hidden;
+      display:block;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition: transform 550ms cubic-bezier(.2,.9,.2,1);
+    }
+    .card:hover .thumb img{ transform:scale(1.06) rotate(-0.7deg); }
+
+    .product-title{
+      font-weight:700;
+      font-size:1rem;
+      color:#f7f9ff;
+      margin-bottom:6px;
+    }
+    .product-meta{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      color:var(--muted);
+      font-size:0.92rem;
+    }
+    .price{
+      font-weight:800;
+      font-size:1rem;
+      color:white;
+    }
+
+    .card-actions{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin-top:auto;
+    }
+    .add-btn{
+      flex:1;
+      padding:10px 12px;
+      border-radius:10px;
+      background:linear-gradient(90deg,#14121455, #0d0d0d55);
+      border:1px solid rgba(255,255,255,0.03);
+      cursor:pointer;
+      color:var(--muted);
+      font-weight:700;
+      transition:all var(--transition);
+    }
+    .add-btn:hover{
+      color:white;
+      box-shadow: 0 10px 30px rgba(255,159,28,0.06);
+      transform:translateY(-3px);
+    }
+
+    /* FOOTER */
+    footer{
+      margin-top:36px;
+      padding:28px 0;
+      border-top:1px solid rgba(255,255,255,0.03);
+      color:var(--muted);
+    }
+    .footer-grid{
+      display:flex;
+      gap:24px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .socials{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .socials a{
+      display:inline-grid;
+      place-items:center;
+      width:42px;height:42px;
+      border-radius:10px;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.03);
+      text-decoration:none;
+      color:var(--muted);
+      transition:all var(--transition);
+    }
+    .socials a:hover{
+      color:white;
+      box-shadow: 0 8px 28px rgba(255,159,28,0.08);
+      transform:translateY(-4px);
+    }
+
+    .small{ font-size:0.92rem; color:var(--muted); }
+
+    /* TOAST */
+    .toast{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      background: linear-gradient(90deg, rgba(255,159,28,0.14), rgba(255,200,100,0.08));
+      border-radius:12px;
+      padding:12px 16px;
+      color:black;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      transform:translateY(20px) scale(0.98);
+      opacity:0;
+      transition: all 300ms ease;
+      pointer-events:none;
+      z-index:220;
+    }
+    .toast.show{
+      transform:translateY(0) scale(1);
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    /* Responsive behaviors */
+    @media (max-width: 880px){
+      .hero-inner{ padding:28px; flex-direction:column; align-items:flex-start; gap:18px; }
+      .hero{ min-height:520px; }
+      .nav-links{ display:none; }
+      .hamburger{ display:flex; }
+    }
+
+    /* Mobile nav drawer */
+    .mobile-drawer{
+      position:fixed;
+      top:64px;
+      right:12px;
+      width:260px;
+      max-width:calc(100% - 40px);
+      background:linear-gradient(180deg, rgba(16,16,18,0.95), rgba(10,10,12,0.98));
+      border-radius:14px;
+      padding:14px;
+      transform-origin:top right;
+      transform:scale(0.98) translateY(-6px);
+      opacity:0;
+      box-shadow: 0 14px 40px rgba(2,2,6,0.6);
+      transition: all 220ms ease;
+      border:1px solid rgba(255,255,255,0.03);
+      z-index:100;
+    }
+    .mobile-drawer.show{
+      opacity:1;
+      transform:scale(1) translateY(0);
+    }
+    .drawer-links{ display:flex; flex-direction:column; gap:8px; }
+    .drawer-links a{ padding:10px 12px; border-radius:10px; color:var(--muted); text-decoration:none; }
+    .drawer-links a:hover{ color:white; background:rgba(255,255,255,0.02); }
+
+    /* Small screens: hero text sizing */
+    @media (max-width:500px){
+      h1{ font-size:1.6rem; }
+      .thumb{ height:140px; }
+    }
+/* Match About & Contact style to Shop section */
+.section {
+  padding: 60px 20px;
+  background: #111; /* same dark background as shop */
+  color: #fff;
+}
+.section .section-title {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  text-align: center;
+  color: #ffb347; /* gold accent */
+}
+.section .card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.section .card {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 179, 71, 0.3);
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 320px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.section .card:hover {
+  transform: translateY(-5px);
+  border-color: #ffb347;
+}
+#favBtn svg path {
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+#favBtn.active svg path {
+  fill: var(--neon);
+  stroke: var(--neon);
+}
+/* Favorites button (top right) */
+.fav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  color: var(--muted);
+  transition: all var(--transition);
+}
+.fav-btn:hover {
+  color: var(--neon);
+  transform: translateY(-2px);
+}
+.fav-count {
+  background: linear-gradient(90deg, var(--neon), #ffd28a);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: white;
+}
+
+/* Favorites Drawer */
+.favorites-drawer {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 300px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(16,16,18,0.96), rgba(10,10,12,0.98));
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.6);
+  padding: 16px;
+  z-index: 1000;
+  display: none;
+}
+.favorites-drawer.show {
+  display: block;
+  animation: slideIn 0.25s ease forwards;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.favorites-drawer h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: var(--neon);
+  font-size: 1.2rem;
+}
+.favorites-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.favorite-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+}
+.favorite-item img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.favorite-item .title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #fff;
+}
+.favorite-item button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+}
+.favorite-item button:hover {
+  color: var(--neon);
+}
+.empty-msg {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 20px;
+}
+/* ---------- Favorites drawer & button style (matches cart-btn) ---------- */
+.fav-drawer {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 300px;
+  max-height: 72vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(16,16,18,0.96), rgba(10,10,12,0.98));
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  transform: translateY(-8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 260ms ease;
+  z-index: 2200;
+}
+.fav-drawer.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.fav-drawer h3 {
+  margin: 0 0 10px 0;
+  color: var(--neon);
+  font-size: 1.05rem;
+  text-align: center;
+}
+.fav-list { display:flex; flex-direction:column; gap:10px; }
+.fav-item{
+  display:flex; gap:10px; align-items:center;
+  padding:8px; border-radius:10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03);
+}
+.fav-item img{ width:48px; height:48px; object-fit:cover; border-radius:8px; }
+.fav-item .title{ color:#fff; font-weight:700; font-size:0.95rem; flex:1; }
+.fav-item .remove { background:none; border:0; color:var(--muted); cursor:pointer; font-size:16px; }
+.fav-item .remove:hover { color:var(--neon); }
+
+/* small empty state */
+.fav-empty { color:var(--muted); text-align:center; padding:8px 0; }
+
+/* make favorites button visually identical to cart-btn */
+#favBtn { display:inline-flex; gap:10px; align-items:center; padding:8px 12px; border-radius:12px; background:var(--glass); border:1px solid rgba(255,255,255,0.03); cursor:pointer; color:var(--muted); transition:all var(--transition); }
+#favBtn:hover { color:var(--neon); transform:translateY(-2px); }
+#favBtn .fav-count { background:linear-gradient(90deg,var(--neon),#ffd28a); padding:2px 8px; border-radius:999px; font-weight:700; font-size:0.85rem; color:white; box-shadow:0 6px 18px rgba(255,159,28,0.12); }
+
+/* Slightly brighter hero to match other sections (subtle) */
+.hero::before { filter: grayscale(2%) contrast(95%) saturate(100%) brightness(90%) !important; }
+.hero::after  { background: linear-gradient(180deg, rgba(12,10,15,0.08) 0%, rgba(9,8,12,0.4) 75%), rgba(5,5,8,0.08) !important; mix-blend-mode: normal !important; }
+
+/* Slight spacing tweak so drawer doesn't overlap small-screen navbar */
+@media (max-width:880px){
+  .fav-drawer { top: 72px; right: 12px; width: calc(100% - 40px); }
+}
+/* FAVORITES DRAWER */
+.fav-drawer {
+  position: fixed;
+  top: 80px;
+  right: -340px;
+  width: 300px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(22,22,26,0.95), rgba(10,10,12,0.97));
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  transition: right 0.35s ease-in-out;
+  z-index: 2000;
+}
+.fav-drawer.show {
+  right: 20px;
+}
+.fav-drawer h3 {
+  color: var(--neon);
+  font-size: 1.05rem;
+  text-align: center;
+  margin: 0 0 10px;
+}
+.fav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.fav-item img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.fav-item .title {
+  flex: 1;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.fav-item button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 18px;
+}
+.fav-item button:hover {
+  color: var(--neon);
+}
+.fav-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 8px 0;
+}
+
+/* Heart button (replaces cart) */
+#favBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,0.03);
+  cursor: pointer;
+  color: var(--muted);
+  transition: all var(--transition);
+}
+#favBtn:hover {
+  color: var(--neon);
+  transform: translateY(-2px);
+}
+.fav-count {
+  background: linear-gradient(90deg, var(--neon), #ffd28a);
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: white;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Slightly brighter hero */
+.hero::before {
+  filter: brightness(90%) contrast(100%) !important;
+}
+/* FAVORITES DRAWER */
+.fav-drawer {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 320px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: rgba(20, 20, 20, 0.9);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 18px;
+  color: #fff;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  transform: translateY(-10px);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 1200;
+  display: none;
+}
+
+.fav-drawer.show {
+  display: block;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.fav-drawer h3 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  color: var(--neon);
+  text-align: center;
+}
+
+.fav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.fav-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.fav-item .title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.fav-item .price {
+  font-weight: 700;
+  color: #ffb347;
+}
+
+.fav-item button.remove {
+  background: none;
+  border: none;
+  color: #ff9f1c;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.fav-empty {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 10px;
+}
+/* --- HERO BUTTONS --- */
+.hero-cta .btn {
+  padding: 12px 26px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff8c42, #ff3c00);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(255, 100, 0, 0.5);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ffa76b, #ff5a1f);
+  box-shadow: 0 0 20px rgba(255, 120, 0, 0.8);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 0 10px rgba(255,255,255,0.05);
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 0 15px rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+
+/* --- FAVORITES DRAWER --- */
+.fav-drawer {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 320px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: rgba(40, 40, 40, 0.97);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 18px;
+  color: #fff;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  display: none;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 1200;
+}
+
+.fav-drawer.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fav-list {
+  display: flex;
+  flex-direction: column; /* vertical list */
+  gap: 12px;
+}
+
+.fav-item {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.fav-item img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.fav-item button.remove {
+  background: none;
+  border: none;
+  color: #ff6b6b;
+  cursor: pointer;
+  margin-top: 6px;
+  align-self: flex-start;
+}
+
+
+.fav-empty {
+  text-align: center;
+  color: rgba(255,255,255,0.6);
+  margin-top: 12px;
+}
+/* Make hero buttons clickable */
+.hero,
+.hero * {
+  position: relative;
+  z-index: 5;
+}
+
+nav,
+header,
+.navbar {
+  z-index: 10; /* keep navbar on top */
+}
+
+/* Prevent invisible overlay */
+body > * {
+  pointer-events: auto !important;
+}
+.fav-drawer.show {
+  right: 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+.fav-drawer {
+  position: fixed;
+  top: 60px;
+  right: -320px;
+  width: 300px;
+  background: rgba(25,25,25,0.95);
+  border-left: 1px solid rgba(255,255,255,0.1);
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  transition: 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+  padding: 16px;
+  z-index: 1000;
+  color: #fff;
+}
+.fav-drawer {
+  position: fixed;
+  top: 60px;
+  right: -320px;
+  width: 300px;
+  height: calc(100vh - 60px);
+  background: rgba(25,25,25,0.95);
+  border-left: 1px solid rgba(255,255,255,0.1);
+  overflow-y: auto;
+  padding: 16px;
+  transition: right 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1000;
+  color: #fff;
+}
+
+.fav-drawer.show {
+  right: 0;
+  opacity: 1;
+  visibility: visible;
+}
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 250px;
+  height: 100%;
+  background: rgba(30,30,30,0.95);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  z-index: 1000;
+  padding: 20px;
+  color: white;
+}
+
+.mobile-drawer.show {
+  transform: translateX(0);
+}
+
+.drawer-links a {
+  display: block;
+  padding: 12px 0;
+  color: white;
+  text-decoration: none;
+}
+
+.drawer-links a:hover {
+  color: #ffb347; /* optional hover effect */
+}
+
+
+  </style>
+
+</head>
+
+<!-- FAVORITES DRAWER -->
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const favBtn = document.getElementById('cartBtn');
+  if (!favBtn) return;
+
+  // Turn cart into favorite button
+  favBtn.id = 'favBtn';
+  favBtn.innerHTML = `
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M12 21s-6-4.35-9.33-8.22C-0.04 9.51 1.39 4 6.1 4c2.28 0 3.72 1.38 4.9 2.76C12.18 5.38 13.62 4 15.9 4c4.71 0 6.14 5.51 3.43 8.78C18 16.65 12 21 12 21z"
+      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="cart-count" id="favCount">0</span>
+  `;
+
+  // Create favorites drawer
+  const drawer = document.createElement('div');
+  drawer.className = 'fav-drawer';
+  drawer.id = 'favDrawer';
+  drawer.innerHTML = `
+    <h3 style="text-align:center;margin-bottom:10px;">Your Favorites</h3>
+    <div id="favList"></div>
+    <div id="favEmpty" class="fav-empty">No favorites yet ❤️</div>
+  `;
+  document.body.appendChild(drawer);
+
+  const favList = document.getElementById('favList');
+  const favEmpty = document.getElementById('favEmpty');
+  const favCount = document.getElementById('favCount');
+  let favorites = [];
+
+  // Toggle favorites drawer
+  favBtn.addEventListener('click', () => {
+    drawer.classList.toggle('show');
+  });
+
+  // Add product to favorites
+  document.querySelectorAll('.add-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.closest('.card');
+      const title = card.querySelector('.product-title')?.textContent.trim();
+      const img = card.querySelector('img')?.src;
+      const price = card.querySelector('.price')?.textContent.trim();
+
+      if (!title || favorites.some(f => f.title === title)) return;
+
+      favorites.push({ title, img, price });
+      updateFavorites();
+      drawer.classList.add('show');
+    });
+  });
+
+  // Remove from favorites
+  favList.addEventListener('click', e => {
+    if (e.target.classList.contains('remove')) {
+      const title = e.target.dataset.title;
+      favorites = favorites.filter(f => f.title !== title);
+      updateFavorites();
+    }
+  });
+
+  function updateFavorites() {
+    favList.innerHTML = '';
+    if (favorites.length === 0) {
+      favEmpty.style.display = 'block';
+    } else {
+      favEmpty.style.display = 'none';
+      favorites.forEach(f => {
+        const item = document.createElement('div');
+        item.className = 'fav-item';
+        item.innerHTML = `
+          <img src="${f.img}" alt="${f.title}">
+          <div class="title">${f.title}</div>
+          <div class="price">${f.price}</div>
+          <button class="remove" data-title="${f.title}">&times;</button>
+        `;
+        favList.appendChild(item);
+      });
+    }
+    favCount.textContent = favorites.length;
+  }
+
+  // Smooth scroll for hero buttons
+  document.querySelector('.btn-primary')?.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector('#shop').scrollIntoView({ behavior: 'smooth' });
+  });
+  document.querySelector('.btn-secondary')?.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector('#about').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+
+  document.addEventListener("DOMContentLoaded", () => {
+  const favDrawer = document.getElementById("favDrawer");
+  const favList = document.getElementById("favList");
+  const emptyFav = document.getElementById("emptyFav");
+  const favBtn = document.getElementById("cartBtn"); // use your existing button (heart/cart)
+  const favCount = document.getElementById("cartCount");
+
+  let favorites = [];
+
+  // 🩷 Toggle the favorite drawer open/close
+  favBtn.addEventListener("click", () => {
+    favDrawer.classList.toggle("show");
+  });
+
+  // 💛 When clicking "Add to Favorite"
+  document.querySelectorAll(".add-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".card");
+      const title = card.querySelector(".product-title")?.textContent.trim();
+      const price = card.querySelector(".price")?.textContent.trim();
+      const desc = card.querySelector(".small")?.textContent.trim();
+      const img = card.querySelector("img")?.src;
+
+      if (!title) return;
+
+      // prevent duplicates
+      if (favorites.some(f => f.title === title)) return;
+
+      favorites.push({ title, price, desc, img });
+      updateFavorites();
+
+      favDrawer.classList.add("show"); // auto open when added
+      button.textContent = "Added ❤️"; // visual feedback
+      button.disabled = true;
+      button.style.opacity = "0.7";
+    });
+  });
+
+  // 🗑 Remove from favorites
+  favList.addEventListener("click", (e) => {
+    if (e.target.classList.contains("remove")) {
+      const title = e.target.dataset.title;
+      favorites = favorites.filter(f => f.title !== title);
+      updateFavorites();
+    }
+  });
+
+  // 🔄 Update favorite list display
+  function updateFavorites() {
+    favList.innerHTML = "";
+
+    if (favorites.length === 0) {
+      emptyFav.style.display = "block";
+    } else {
+      emptyFav.style.display = "none";
+
+      favorites.forEach(f => {
+        const item = document.createElement("div");
+        item.classList.add("fav-item");
+        item.style.marginBottom = "14px";
+        item.innerHTML = `
+          <div style="background:rgba(255,255,255,0.05);border-radius:10px;padding:10px;">
+            <img src="${f.img}" alt="${f.title}" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px;">
+            <div style="font-weight:700;">${f.title}</div>
+            <div style="color:#ffb347;font-weight:600;">${f.price}</div>
+            <p style="font-size:0.85rem;color:#ccc;margin:6px 0;">${f.desc}</p>
+            <button class="remove" data-title="${f.title}" style="background:none;border:none;color:#ff9f1c;cursor:pointer;">Remove</button>
+          </div>
+        `;
+        favList.appendChild(item);
+      });
+    }
+
+    favCount.textContent = favorites.length;
+  }
+});
+(function(){
+  // Run after DOM ready
+  document.addEventListener('DOMContentLoaded', () => {
+    // --- find/create fav button (uses existing cartBtn if present) ---
+    let favBtn = document.getElementById('cartBtn') || document.getElementById('favBtn');
+    if (!favBtn) {
+      console.warn('No cartBtn/favBtn found — favorites feature will not initialize.');
+      return;
+    }
+
+    // Ensure the counter inside button exists
+    let counter = favBtn.querySelector('#cartCount, #favCount');
+    if (!counter) {
+      // create a counter span that matches your CSS (.cart-count)
+      counter = document.createElement('span');
+      counter.id = 'cartCount';
+      counter.className = 'cart-count';
+      counter.textContent = '0';
+      favBtn.appendChild(counter);
+    }
+
+    // change id to favBtn for clarity (keeps styling)
+    favBtn.id = 'favBtn';
+
+    // --- create drawer if missing ---
+    let drawer = document.getElementById('favDrawer') || document.querySelector('.fav-drawer');
+    if (!drawer) {
+      drawer = document.createElement('div');
+      drawer.className = 'fav-drawer';
+      drawer.id = 'favDrawer';
+      drawer.innerHTML = `
+        <h3 style="text-align:center;margin-bottom:10px;">Your Favorites</h3>
+        <div id="favList" class="fav-list"></div>
+        <div id="favEmpty" class="fav-empty">No favorites yet ❤️</div>
+      `;
+      document.body.appendChild(drawer);
+    }
+
+    const favList = drawer.querySelector('#favList');
+    const favEmpty = drawer.querySelector('#favEmpty');
+    const counterEl = document.getElementById(counter.id);
+
+    // favorites store
+    let favorites = [];
+
+    // Helper: render favorites list
+    function renderFavorites() {
+      favList.innerHTML = '';
+      if (favorites.length === 0) {
+        favEmpty.style.display = 'block';
+      } else {
+        favEmpty.style.display = 'none';
+        favorites.forEach(f => {
+          const item = document.createElement('div');
+          item.className = 'fav-item';
+          item.innerHTML = `
+            <img src="${escapeHtml(f.img)}" alt="${escapeHtml(f.title)}">
+            <div class="title">${escapeHtml(f.title)}</div>
+            <div class="price">${escapeHtml(f.price)}</div>
+            <button class="remove" data-title="${escapeHtml(f.title)}" aria-label="Remove ${escapeHtml(f.title)}">&times;</button>
+          `;
+          favList.appendChild(item);
+        });
+      }
+      counterEl.textContent = String(favorites.length);
+    }
+
+    // Simple escape to avoid insertion issues
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Toggle drawer on fav button click
+    favBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      drawer.classList.toggle('show');
+    });
+
+    // Close drawer if clicking outside
+    document.addEventListener('click', (ev) => {
+      if (!drawer.contains(ev.target) && !favBtn.contains(ev.target)) {
+        drawer.classList.remove('show');
+      }
+    });
+
+    // Use event delegation for add buttons (works even if cards are added later)
+    document.addEventListener('click', (ev) => {
+      const btn = ev.target.closest && ev.target.closest('.add-btn');
+      if (!btn) return;
+
+      ev.preventDefault();
+
+      const card = btn.closest('.card');
+      if (!card) return;
+
+      const title = (card.querySelector('.product-title')?.textContent || '').trim();
+      const img = (card.querySelector('img')?.src || '').trim();
+      const price = (card.querySelector('.price')?.textContent || '').trim();
+      const desc = (card.querySelector('.small')?.textContent || '').trim();
+
+      if (!title) {
+        console.warn('Favorite button clicked but .product-title not found inside .card');
+        return;
+      }
+
+      // Prevent duplicates
+      if (favorites.some(f => f.title === title)) {
+        // Optionally flash the item or show a toast — for now just open drawer
+        drawer.classList.add('show');
+        return;
+      }
+
+      favorites.push({ title, img, price, desc });
+      renderFavorites();
+      drawer.classList.add('show');
+    });
+
+    // Remove handler (delegation)
+    favList.addEventListener('click', (ev) => {
+      const rem = ev.target.closest && ev.target.closest('.remove');
+      if (!rem) return;
+      const title = rem.dataset.title;
+      favorites = favorites.filter(f => f.title !== title);
+      renderFavorites();
+    });
+
+    // initial render
+    renderFavorites();
+
+    // Export for debugging (optional)
+    window._puffFavorites = { get: () => favorites, render: renderFavorites };
+
+  });
+})();
+
+document.addEventListener("DOMContentLoaded", () => {
+  const favBtn = document.getElementById("favBtn");
+  const favDrawer = document.getElementById("favDrawer");
+  const favList = document.getElementById("favList");
+  const emptyFav = document.getElementById("emptyFav");
+  const favCount = document.getElementById("favCount");
+
+  let favorites = [];
+
+  // Toggle drawer
+  favBtn.addEventListener("click", () => {
+    favDrawer.classList.toggle("show");
+  });
+
+  // Add product to favorites
+  document.querySelectorAll(".add-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".card");
+      const title = card.querySelector(".product-title")?.textContent || "";
+      const price = card.querySelector(".price")?.textContent || "";
+      const desc = card.querySelector(".small")?.textContent || "";
+      const img = card.querySelector("img")?.src || "";
+
+      // Avoid duplicates
+      if (favorites.some(f => f.title === title)) return;
+
+      favorites.push({ title, price, desc, img });
+      updateFavorites();
+      favDrawer.classList.add("show"); // open drawer automatically
+    });
+  });
+
+  // Remove favorite
+  favList.addEventListener("click", e => {
+    if (e.target.classList.contains("remove")) {
+      const title = e.target.dataset.title;
+      favorites = favorites.filter(f => f.title !== title);
+      updateFavorites();
+    }
+  });
+
+  // Update drawer content
+  function updateFavorites() {
+    favList.innerHTML = "";
+    if (favorites.length === 0) {
+      emptyFav.style.display = "block";
+    } else {
+      emptyFav.style.display = "none";
+      favorites.forEach(f => {
+        const item = document.createElement("div");
+        item.classList.add("fav-item");
+        item.style.cssText = `
+          background: rgba(255,255,255,0.06);
+          border-radius: 10px;
+          padding: 12px;
+          margin-bottom: 12px;
+        `;
+        item.innerHTML = `
+          <img src="${f.img}" alt="${f.title}" style="width:100%;height:100px;object-fit:cover;border-radius:8px;margin-bottom:8px;">
+          <div style="font-weight:700;">${f.title}</div>
+          <div style="color:#ffb347;font-weight:600;">${f.price}</div>
+          <p style="font-size:0.85rem;color:#ccc;margin:6px 0;">${f.desc}</p>
+          <button class="remove" data-title="${f.title}" style="background:none;border:none;color:#ff6b6b;cursor:pointer;">Remove</button>
+        `;
+        favList.appendChild(item);
+      });
+    }
+    favCount.textContent = favorites.length;
+  }
+});
+
+</script>
+
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="container nav-inner">
+      <div class="logo" aria-hidden="false">
+        <div class="mark">
+          <!-- uploaded logo image used here -->
+          <img src="logo.jpg" alt="Puff Town logo">
+        </div>
+        <div>
+          <div style="font-size:1rem">Puff Town</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:2px">Find your perfect flavor</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="nav-links" role="menubar" aria-label="Primary">
+          <a href="#top" class="active" role="menuitem">Home</a>
+          <a href="#shop" role="menuitem">Shop</a>
+          <a href="#about" role="menuitem">About</a>
+          <a href="#contact" role="menuitem">Contact</a>
+        </div>
+
+
+
+
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="container">
+      <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <nav class="drawer-links">
+          <a href="#top">Home</a>
+          <a href="#shop">Shop</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+
+        </nav>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <main class="container" id="top">
+    <section class="hero" aria-label="Featured">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <div style="width:54px;height:54px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;">
+              <img src="logo.jpg" alt="Puff Town logo" style="width:100%;height:100%;object-fit:cover;display:block">
+            </div>
+            <div style="color:var(--muted);font-weight:700;letter-spacing:0.02em">Puff Town — Est. 2025</div>
+          </div>
+
+          <div class="eyebrow">Discover • Taste • Enjoy</div>
+          <h1>Find Your Perfect Flavor — Smooth clouds, vivid taste.</h1>
+          <p class="lead">Explore curated flavors and premium kits. Fast shipping, secure checkout, and a community of cloud chasers.</p>
+
+      <div class="hero-cta">
+  <a href="#shop" class="btn btn-primary">Shop Now</a>
+  <a href="#about" class="btn btn-secondary">Learn More</a>
+</div>
+
+        </div>
+
+        <!-- Highlight card on right -->
+        <aside aria-hidden="true" style="min-width:220px;max-width:340px;">
+          <div style="background:linear-gradient(135deg,var(--accent-start),var(--accent-end)); padding:18px; border-radius:14px; border:1px solid rgba(255,255,255,0.03);">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:64px;height:64px;border-radius:10px;overflow:hidden;flex-shrink:0">
+                <img src="1.jpg" alt="Featured product" style="width:100%;height:100%;object-fit:cover;display:block">
+              </div>
+              <div>
+                <div style="font-weight:800;font-size:1rem">Neon Berry Pod</div>
+                <div style="color:var(--muted);font-size:0.92rem;margin-top:6px">Limited time — best seller</div>
+                <div style="margin-top:8px">
+                  <div class="price" style="font-size:1.05rem">$19.99</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+ <!-- PRODUCTS -->
+<section class="section" id="shop" aria-label="Shop products">
+  <div class="section-header">
+    <h2>Featured Products</h2>
+    <div class="small">Quality-tested | Fast shipping | 30-day returns</div>
+  </div>
+
+  <div class="grid" id="productGrid">
+    <!-- Product 1 -->
+    <div class="card">
+      <div class="thumb">
+        <img src="1.jpg" alt="Neon Berry Pod">
+      </div>
+      <div class="product-title">X-Slimbar</div>
+      <div class="product-meta">
+        <span>Designed To Impress, Crafted To Last</span>
+        <span class="price">₱499</span>
+      </div>
+      <p class="small">650 mAh with type-C Rechargeable and has Dual-Mesh 0.55, compact Display, 3 Mode Adjustable and Lightweight Unibody</p>
+      <div class="card-actions">
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="card">
+      <div class="thumb">
+        <img src="2.jpg" alt="Citrus Rush Pod">
+      </div>
+      <div class="product-title">X3 SERIES</div>
+      <div class="product-meta">
+        <span>Best Seller</span>
+        <span class="price">₱399</span>
+      </div>
+      <p class="small">Silicon MouthPiece, Adjustable Wattage, See-Through Chamber and most of all Precise Display Battery Level</p>
+      <div class="card-actions">
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="card">
+      <div class="thumb">
+        <img src="3.jpg" alt="Cool Mint Pod">
+      </div>
+      <div class="product-title">X6 SERIES</div>
+      <div class="product-meta">
+        <span>Classic Favorite</span>
+        <span class="price">₱450</span>
+      </div>
+      <p class="small">A See-Through Chamber delivering icy freshness in every puff.</p>
+      <div class="card-actions">
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="card">
+      <div class="thumb">
+        <img src="4.1.jpg" alt="Tropical Wave Pod">
+      </div>
+      <div class="product-title">X5 SERIES</div>
+      <div class="product-meta">
+        <span>New Arrival</span>
+        <span class="price">₱400</span>
+      </div>
+      <p class="small">A Pinkish With Wattage & Airflow Control System</p>
+      <div class="card-actions">
+      </div>
+    </div>
+  </div>
+</section>
+
+        <!-- JS will inject product cards here -->
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" style="margin-top:34px;">
+      <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <h3 style="margin-top:0">About Puff Town</h3>
+          <p class="small">Welcome to PuffTown VapeShop, your one-stop destination for premium vaping products and accessories. We pride ourselves on offering a wide selection of high-quality e-liquids, vape mods, pods, and coils that cater to both beginners and experienced vapers. From classic flavors to unique blends, our curated collection ensures a satisfying experience for every taste.
+
+At PuffTown, we focus on quality, safety, and variety, making it easy for you to explore the world of vaping and find the perfect product. Whether you’re looking for a reliable starter kit, cutting-edge mods, or flavorful e-juices, our store has everything you need to elevate your vaping journey.
+
+Experience convenience, top-notch customer service, and a commitment to excellence—PuffTown VapeShop is where your next favorite vape begins.</p>
+        </div>
+        <div style="min-width:200px;">
+          <div style="background:rgba(255,255,255,0.02);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)">
+            <div style="font-weight:700">Need help?</div>
+            <div class="small" style="margin-top:8px">Contact our support at support@pufftown.example or call +1 (555) 555-0123</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT (footer anchor target) -->
+    <section class="section" id="contact" style="margin-top:26px;">
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;">
+        <div style="flex:1;">
+          <h3 style="margin-top:0">Contact</h3>
+          <p class="small">Questions about orders, returns, or flavors? Drop us a message — we'll reply within 1–2 business days.</p>
+        </div>
+        <form id="contactForm" style="min-width:280px;max-width:420px;display:flex;flex-direction:column;gap:8px">
+          <input required name="name" placeholder="Your name" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:white">
+          <input required name="email" placeholder="Email" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:white">
+          <textarea required name="message" rows="3" placeholder="Message" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:white"></textarea>
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+ <section id="contact" class="section">
+  <h2 class="section-title">Contact Us</h2>
+  <div class="card-container">
+    <div class="card">
+      <h3>Visit Us</h3>
+      <p>Puff Town Vape Shop<br>Purok III Zone 6 Peñafrancia Cupang Antipolo City, Antipolo, Philippines, 1870</p>
+    </div>
+    <div class="card">
+      <h3>Call or Message</h3>
+      <p>📞 +63 9765619419<br>✉️ calvinjamessumangue8@gmail.com</p>
+    </div>
+    <div class="card">
+      <h3>Follow Us</h3>
+      <p>Instagram · Facebook · TikTok<br>PuffTownOfficial</p>
+    </div>
+  </div>
+</section>
+
+  </footer>
+<div class="fav-drawer" id="favDrawer">
+  <h3>Your Favorites</h3>
+  <div id="favList" class="fav-list"></div>
+  <p class="empty-text" id="emptyFav">No favorites yet ❤️</p>
+</div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Added to cart</div>
+
+  <script>
+    
+    // Basic product data
+    const products = [
+      { id:1, name:"Neon Berry Pod", price:19.99, img:"https://images.unsplash.com/photo-1519669556873-9a6a7a5f6d6a?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=72e5f9c26efb9d8fb7f2f6d05b62a424" },
+      { id:2, name:"Midnight Mint Vape", price:14.50, img:"https://images.unsplash.com/photo-1573495804689-7f0f7e0e6f16?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=07e6de0a3bfe0a9e1f0e2df5bd9d63f7" },
+      { id:3, name:"Sunset Tobacco Pod", price:22.00, img:"https://images.unsplash.com/photo-1601924928365-6fb96f3f7a48?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=9c591a9a68b6b4e9f246b74b3b7b634f" },
+      { id:4, name:"Electric Mango", price:12.99, img:"https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7b7c7f0b9f6f7fcf3b9a8fb1e6b6d8df" },
+      { id:5, name:"Arctic Blast", price:16.25, img:"https://images.unsplash.com/photo-1532634896-26909d0d1f25?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=9c8c3fd5c1a4e0d9b7b051270d2e8a21" },
+      { id:6, name:"Velvet Tobacco", price:24.00, img:"https://images.unsplash.com/photo-1519659528534-8aef6b5a9f1f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=fcd5fbb6e1b75f72d6df4a7c3e3932ab" }
+    ];
+
+    // DOM elements
+    const grid = document.getElementById('productGrid');
+    const cartCountEl = document.getElementById('cartCount');
+    const drawerCountEl = document.getElementById('drawerCount');
+    const toastEl = document.getElementById('toast');
+
+    const drawerCart = document.getElementById('drawerCart');
+    const cartBtn = document.getElementById('cartBtn');
+    const shopNow = document.getElementById('shopNow');
+    const yearEl = document.getElementById('year');
+    const contactForm = document.getElementById('contactForm');
+
+    yearEl.textContent = new Date().getFullYear();
+
+    let cartCount = 0;
+
+    // Render products
+    function renderProducts(){
+      const frag = document.createDocumentFragment();
+      products.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <a class="thumb" href="#" aria-hidden="true"><img src="${p.img}" alt="${p.name}"></a>
+          <div>
+            <div class="product-title">${p.name}</div>
+            <div class="product-meta">
+              <div class="small">Refined flavor</div>
+              <div class="price">$${p.price.toFixed(2)}</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="add-btn" data-id="${p.id}" aria-label="Add ${p.name} to cart">Add to Cart</button>
+          </div>
+        `;
+        frag.appendChild(card);
+      });
+      grid.appendChild(frag);
+    }
+
+    // Simple toast helper
+    let toastTimer = null;
+    function showToast(text="Added to cart"){
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=> toastEl.classList.remove('show'), 2200);
+    }
+
+    // Add to cart handler
+    function onAdd(e){
+      const btn = e.target.closest('.add-btn');
+      if(!btn) return;
+      const id = Number(btn.dataset.id);
+      const product = products.find(p => p.id === id);
+      cartCount++;
+      cartCountEl.textContent = cartCount;
+      drawerCountEl.textContent = cartCount;
+      showToast(`${product.name} added • $${product.price.toFixed(2)}`);
+      // Simple animation on button
+      btn.animate([{ transform:'translateY(0)'}, { transform:'translateY(-4px) scale(1.02)'}, { transform:'translateY(0)'}], { duration:480, easing:'ease-out' });
+    }
+
+    // Mobile drawer toggle
+    let drawerOpen = false;
+    function toggleDrawer(force){
+      drawerOpen = typeof force === 'boolean' ? force : !drawerOpen;
+      mobileDrawer.classList.toggle('show', drawerOpen);
+      hamburger.setAttribute('aria-expanded', drawerOpen ? 'true' : 'false');
+      mobileDrawer.setAttribute('aria-hidden', drawerOpen ? 'false' : 'true');
+    }
+
+    // Event listeners
+    document.addEventListener('click', (e) => {
+      // Add-to-cart clicks
+      if(e.target.closest('.add-btn')) onAdd(e);
+
+      // Close drawer on outside click
+      if(drawerOpen && !e.target.closest('#mobileDrawer') && !e.target.closest('#hamburger') ){
+        toggleDrawer(false);
+      }
+    });
+
+    hamburger.addEventListener('click', ()=> toggleDrawer());
+
+    // Cart and drawer cart behaviors
+    cartBtn.addEventListener('click', ()=> showToast(`Cart: ${cartCount} item(s)`));
+    drawerCart.addEventListener('click', (e)=> { e.preventDefault(); showToast(`Cart: ${cartCount} item(s)`); toggleDrawer(false); });
+
+    // Smooth scroll for shop now
+    shopNow.addEventListener('click', (e)=>{
+      e.preventDefault();
+      document.querySelector('#shop').scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+
+    // Contact form submit
+    contactForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      showToast('Thanks — we received your message!');
+      contactForm.reset();
+    });
+
+    // Keyboard accessibility: ESC to close drawer
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape') toggleDrawer(false);
+    });
+
+    // Initialize
+    renderProducts();
+
+    // Add small reveal animation for cards
+    window.addEventListener('load', ()=>{
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((c, i) => {
+        c.style.opacity = 0;
+        c.style.transform = 'translateY(12px)';
+        setTimeout(()=> {
+          c.style.transition = 'opacity 420ms ease, transform 420ms ease';
+          c.style.opacity = 1;
+          c.style.transform = 'translateY(0)';
+        }, 80 * i);
+      });
+    });
+
+    // IntersectionObserver to highlight nav links on scroll
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const id = entry.target.id;
+        const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+        if(entry.isIntersecting){
+          navLinks.forEach(a => a.classList.remove('active'));
+          if(link) link.classList.add('active');
+        }
+      });
+    }, { root: null, rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+
+    sections.forEach(s => observer.observe(s));
+
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.navbar');
+  if (window.scrollY > 50) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+document.getElementById('favBtn').addEventListener('click', function() {
+  this.classList.toggle('active');
+  document.getElementById('favDrawer').classList.toggle('show');
+});
+// FAVORITES FUNCTIONALITY
+const favBtn = document.getElementById('favBtn');
+const favoritesDrawer = document.getElementById('favoritesDrawer');
+const favoritesList = document.getElementById('favoritesList');
+const favCount = document.querySelector('.fav-count');
+const emptyMsg = document.querySelector('.empty-msg');
+
+let favorites = [];
+
+function updateFavorites() {
+  favoritesList.innerHTML = '';
+  if (favorites.length === 0) {
+    emptyMsg.style.display = 'block';
+  } else {
+    emptyMsg.style.display = 'none';
+    favorites.forEach((fav, index) => {
+      const item = document.createElement('div');
+      item.className = 'favorite-item';
+      item.innerHTML = `
+        <img src="${fav.image}" alt="${fav.title}">
+        <div class="title">${fav.title}</div>
+        <button onclick="removeFavorite(${index})"><i class="fa fa-times"></i></button>
+      `;
+      favoritesList.appendChild(item);
+    });
+  }
+  favCount.textContent = favorites.length;
+}
+
+function removeFavorite(index) {
+  favorites.splice(index, 1);
+  updateFavorites();
+}
+
+document.querySelectorAll('.add-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    const card = e.target.closest('.card');
+    const title = card.querySelector('.product-title').textContent;
+    const image = card.querySelector('img').src;
+
+    if (!favorites.some(fav => fav.title === title)) {
+      favorites.push({ title, image });
+      updateFavorites();
+    }
+  });
+});
+
+favBtn.addEventListener('click', () => {
+  favoritesDrawer.classList.toggle('show');
+});
+
+
+  </script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  // DOM elements
+  const favBtnDesktop = document.querySelector('#favBtn'); // Desktop
+  const favBtnMobile = document.querySelector('.fav-btn'); // Mobile
+  const favDrawer = document.querySelector('#favDrawer'); // Single drawer
+  const favList = document.querySelector('#favList');
+  const emptyFav = document.querySelector('#emptyFav');
+  const favCountEls = document.querySelectorAll('.fav-count, #favCount');
+
+  let favorites = [];
+
+  // Helper: update drawer & counters
+  function updateFavorites() {
+    favList.innerHTML = '';
+    if (favorites.length === 0) {
+      emptyFav.style.display = 'block';
+    } else {
+      emptyFav.style.display = 'none';
+      favorites.forEach(f => {
+        const item = document.createElement('div');
+        item.classList.add('fav-item');
+        item.style.cssText = `
+          background: rgba(255,255,255,0.06);
+          border-radius: 10px;
+          padding: 12px;
+          margin-bottom: 12px;
+        `;
+        item.innerHTML = `
+          <img src="${f.img}" alt="${f.title}" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px;">
+          <div style="font-weight:700;font-size:1rem;">${f.title}</div>
+          <div style="color:#ffb347;font-weight:600;">${f.price}</div>
+          <p style="font-size:0.85rem;color:#ccc;margin:6px 0;">${f.desc}</p>
+          <button class="remove" data-title="${f.title}" style="background:none;border:none;color:#ff6b6b;cursor:pointer;">Remove</button>
+        `;
+        favList.appendChild(item);
+      });
+    }
+
+    // Update all counters
+    favCountEls.forEach(el => el.textContent = favorites.length);
+  }
+
+  // Add to favorites
+  document.querySelectorAll('.add-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.closest('.card');
+      const title = card.querySelector('.product-title')?.textContent.trim();
+      const price = card.querySelector('.price')?.textContent.trim() || '';
+      const desc = card.querySelector('.small')?.textContent.trim() || '';
+      const img = card.querySelector('img')?.src || '';
+
+      if (!title) return;
+      if (favorites.some(f => f.title === title)) return;
+
+      favorites.push({ title, price, desc, img });
+      updateFavorites();
+
+      // Button feedback
+      button.textContent = "Added ❤️";
+      button.disabled = true;
+      button.style.opacity = "0.7";
+
+      // Open drawer automatically
+      favDrawer.classList.add('show');
+    });
+  });
+
+  // Remove from favorites (delegation)
+  favList.addEventListener('click', e => {
+    if (e.target.classList.contains('remove')) {
+      const title = e.target.dataset.title;
+      favorites = favorites.filter(f => f.title !== title);
+      updateFavorites();
+    }
+  });
+
+  // Toggle drawer (desktop & mobile)
+  [favBtnDesktop, favBtnMobile].forEach(btn => {
+    if (btn) {
+      btn.addEventListener('click', () => {
+        favDrawer.classList.toggle('show');
+      });
+    }
+  });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const favDrawer = document.getElementById("favDrawer");
+  const favList = document.getElementById("favList");
+  const emptyFav = document.getElementById("emptyFav");
+  const favBtn = document.getElementById("favBtn");
+  const favCount = document.getElementById("favCount");
+
+  let favorites = [];
+
+  // 🩷 Toggle drawer open/close
+  favBtn.addEventListener("click", () => {
+    favDrawer.classList.toggle("show");
+  });
+
+  // ➕ Add to favorites
+  document.querySelectorAll(".add-btn").forEach((button) => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".card");
+      if (!card) return;
+
+      const title = card.querySelector(".product-title")?.textContent.trim();
+      const price = card.querySelector(".price")?.textContent.trim();
+      const desc = card.querySelector(".small")?.textContent.trim();
+      const img = card.querySelector("img")?.src;
+
+      // prevent duplicates
+      if (favorites.some((f) => f.title === title)) return;
+
+      favorites.push({ title, price, desc, img });
+      updateFavorites();
+
+      button.textContent = "Added ❤️";
+      button.disabled = true;
+      button.style.opacity = "0.7";
+    });
+  });
+
+  // 🗑 Remove from favorites
+  favList.addEventListener("click", (e) => {
+    if (e.target.classList.contains("remove")) {
+      const title = e.target.dataset.title;
+      favorites = favorites.filter((f) => f.title !== title);
+      updateFavorites();
+    }
+  });
+
+  // 🔄 Update favorites drawer display
+  function updateFavorites() {
+    favList.innerHTML = "";
+
+    if (favorites.length === 0) {
+      emptyFav.style.display = "block";
+    } else {
+      emptyFav.style.display = "none";
+      favorites.forEach((f) => {
+        const item = document.createElement("div");
+        item.classList.add("fav-item");
+        item.innerHTML = `
+          <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:12px;margin-bottom:12px;">
+            <img src="${f.img}" alt="${f.title}" 
+                 style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px;">
+            <div style="font-weight:700;font-size:1rem;">${f.title}</div>
+            <div style="color:#ffb347;font-weight:600;">${f.price}</div>
+            <p style="font-size:0.85rem;color:#ccc;margin:6px 0;">${f.desc}</p>
+            <button class="remove" data-title="${f.title}" 
+              style="background:none;border:none;color:#ff6b6b;cursor:pointer;">Remove</button>
+          </div>
+        `;
+        favList.appendChild(item);
+      });
+    }
+
+    favCount.textContent = favorites.length;
+  }
+});
+document.addEventListener("DOMContentLoaded", () => {
+  const favBtn = document.getElementById("favBtn"); // The heart button
+  const favDrawer = document.getElementById("favDrawer"); // The drawer
+
+  favBtn.addEventListener("click", () => {
+    favDrawer.classList.toggle("show"); // Toggle visibility
+  });
+});
+const hamburger = document.getElementById("hamburger");
+const mobileDrawer = document.getElementById("mobileDrawer");
+
+hamburger.addEventListener("click", () => {
+  const isOpen = mobileDrawer.classList.toggle("show"); // toggle drawer
+  hamburger.setAttribute("aria-expanded", isOpen);       // accessibility
+  mobileDrawer.setAttribute("aria-hidden", !isOpen);
+});
+
+// Optional: close drawer when clicking outside
+document.addEventListener("click", (e) => {
+  if (!mobileDrawer.contains(e.target) && !hamburger.contains(e.target)) {
+    mobileDrawer.classList.remove("show");
+    hamburger.setAttribute("aria-expanded", false);
+    mobileDrawer.setAttribute("aria-hidden", true);
+  }
+});
+
+</script>
+
+<style>
+.fav-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  position: relative;
+  margin-left: 12px;
+}
+
+.fav-count {
+  background: #ff4d6d;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  position: absolute;
+  top: -5px;
+  right: -8px;
+}
+</style>
+</body>
+<div class="fav-drawer" id="favDrawer">
+  <h3>Your Favorites</h3>
+  <div id="favList" class="fav-list"></div>
+  <p class="empty-text" id="emptyFav">No favorites yet ❤️</p>
+</div>
+
+</html>

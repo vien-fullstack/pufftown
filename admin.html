@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PuffTown — Admin</title>
+  <style>
+    :root{--bg:#050505;--gold:#b89b6b;--muted:#c9c0a6}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui;background:linear-gradient(180deg,#000,#070707);color:var(--muted)}
+    .wrap{max-width:1100px;margin:18px auto;padding:12px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{color:var(--gold);font-weight:800}
+    .tabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .tab{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.02);cursor:pointer}
+    .tab.active{background:linear-gradient(90deg,var(--gold),#a08657);color:#050505}
+    .panel{margin-top:16px;background:linear-gradient(180deg,#0f0f0f,#0b0b0b);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:12px}
+    .list{display:flex;flex-direction:column;gap:8px}
+    .item{padding:8px;border-radius:8px;background:rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center}
+    form input,form textarea{width:100%;padding:8px;border-radius:6px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+    .btn{padding:8px 10px;border-radius:8px;border:1px solid rgba(184,155,107,0.12);background:transparent;color:var(--muted);cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--gold),#a08657);color:#050505;border:none}
+    @media(max-width:880px){.grid{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">PuffTown Admin</div>
+      <div><a href="index.html" style="color:var(--muted);text-decoration:none">View Store</a></div>
+    </header>
+
+    <div class="tabs" id="tabs">
+      <div class="tab active" data-tab="products">Products</div>
+      <div class="tab" data-tab="reviews">Reviews</div>
+      <div class="tab" data-tab="users">Users</div>
+      <div class="tab" data-tab="gallery">Gallery</div>
+    </div>
+
+    <div class="panel" id="panel"></div>
+  </div>
+
+     <!-- keep everything above the same, then replace this script block -->
+    <script>
+    // demo data renderers (frontend-only)
+    function renderProdList() {
+      const list = document.getElementById('prodList');
+      list.innerHTML = '';
+      const products = ["Captain's Reserve", "Mint Breeze", "Berry Fusion"];
+      products.forEach((p) => {
+        const it = document.createElement('div');
+        it.className = 'item';
+        it.innerHTML = `
+          <div>${p}</div>
+          <div>
+            <button class="btn">Edit</button>
+            <button class="btn">Delete</button>
+          </div>`;
+        list.appendChild(it);
+      });
+    }
+
+    function renderReviews() {
+      const list = document.getElementById('reviewsList');
+      list.innerHTML = '';
+      const reviews = ['Nice flavor', 'Smooth hit'];
+      reviews.forEach((r) => {
+        const it = document.createElement('div');
+        it.className = 'item';
+        it.innerHTML = `
+          <div>${r}</div>
+          <div><button class="btn">Delete</button></div>`;
+        list.appendChild(it);
+      });
+    }
+
+    function renderUsers() {
+      const list = document.getElementById('usersList');
+      list.innerHTML = '';
+      const users = ['admin@puff.local', 'user@example.com'];
+      users.forEach((u) => {
+        const it = document.createElement('div');
+        it.className = 'item';
+        it.innerHTML = `
+          <div>${u}</div>
+          <div><button class="btn">Block</button></div>`;
+        list.appendChild(it);
+      });
+    }
+
+    function renderGallery() {
+      const list = document.getElementById('galleryList');
+      list.innerHTML = '';
+      const gallery = ['Alex R.', 'Jade P.'];
+      gallery.forEach((n) => {
+        const it = document.createElement('div');
+        it.className = 'item';
+        it.innerHTML = `
+          <div>${n}</div>
+          <div><button class="btn">Delete</button></div>`;
+        list.appendChild(it);
+      });
+    }
+
+    renderTab('products');
+    </script>
+  </body>
+</html>
+
+</body>
+</html>
